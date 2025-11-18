@@ -37,15 +37,15 @@ public class VendedorController {
 		return ResponseEntity.ok(vendedorService.consultarPorCodigo(codigoVendedor));
 	}
 
-	@PutMapping("/{id}")
+	@PutMapping("/{codigoVendedor}")
 	public ResponseEntity<VendedorDto> actualizarVendedor(@RequestBody VendedorDto vendedorDto,
-			@PathVariable Integer id) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(vendedorService.actualizarVendedor(vendedorDto, id));
+			@PathVariable Integer codigoVendedor) {
+		return ResponseEntity.status(HttpStatus.CREATED).body(vendedorService.actualizarVendedor(vendedorDto, codigoVendedor));
 
 	}
 
-	@DeleteMapping("/{id}")
-	public ResponseEntity<String> eliminarVendedor(@PathVariable Integer id) {
-		return ResponseEntity.status(HttpStatus.NO_CONTENT).body(vendedorService.eliminarVendedor(id));
+	@DeleteMapping("/{codigoVendedor}")
+	public ResponseEntity<String> eliminarVendedor(@PathVariable Integer codigoVendedor) {
+		return ResponseEntity.status(HttpStatus.NO_CONTENT).body(vendedorService.eliminarVendedor(codigoVendedor));
 	}
 }

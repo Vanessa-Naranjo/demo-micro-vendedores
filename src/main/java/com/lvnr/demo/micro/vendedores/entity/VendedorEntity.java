@@ -18,7 +18,6 @@ public class VendedorEntity {
 	private String nombres;
 	@Column(nullable = false)
 	private String primerApellido;
-	@Column(nullable = false)
 	private String segundoApellido;
 	@Column(unique = true, nullable = false)
 	private Integer codigoVendedor;

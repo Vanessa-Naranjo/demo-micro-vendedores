@@ -2,19 +2,12 @@ package com.lvnr.demo.micro.vendedores.dto;
 
 public class VendedorDto {
 
-	private Integer id;
+	
 	private String nombres;
 	private String primerApellido;
 	private String segundoApellido;
 	private Integer codigoVendedor;
 
-	public Integer getId() {
-		return id;
-	}
-
-	public void setId(Integer id) {
-		this.id = id;
-	}
 
 	public String getNombres() {
 		return nombres;

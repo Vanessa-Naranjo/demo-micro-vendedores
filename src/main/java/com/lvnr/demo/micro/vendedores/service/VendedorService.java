@@ -12,8 +12,8 @@ public interface VendedorService {
 
 	public VendedorDto consultarPorCodigo(Integer codigoVendedor);
 
-	public VendedorDto actualizarVendedor(VendedorDto vendedorDto, Integer id);
+	public VendedorDto actualizarVendedor(VendedorDto vendedorDto, Integer codigoVendedor);
 
-	public String eliminarVendedor(Integer id);
+	public String eliminarVendedor(Integer codigoVendedor);
 
 }

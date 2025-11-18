@@ -24,8 +24,11 @@ public class VendedorServiceImpl implements VendedorService {
 		vendedorEntity.setPrimerApellido(vendedorDto.getPrimerApellido());
 		vendedorEntity.setSegundoApellido(vendedorDto.getSegundoApellido());
 		vendedorEntity.setCodigoVendedor(vendedorDto.getCodigoVendedor());
-		vendedorRepository.save(vendedorEntity);
-		vendedorDto.setId(vendedorEntity.getId());
+		if (!vendedorRepository.existsBycodigoVendedor(vendedorDto.getCodigoVendedor())) {
+			vendedorRepository.save(vendedorEntity);
+		} else {
+			throw new IllegalArgumentException("El vendedor ya existe: " + vendedorDto.getCodigoVendedor());
+		}
 
 		return vendedorDto;
 	}
@@ -37,7 +40,6 @@ public class VendedorServiceImpl implements VendedorService {
 
 		for (VendedorEntity vendedorEntity : vendedoresEntity) {
 			VendedorDto vendedorDto = new VendedorDto();
-			vendedorDto.setId(vendedorEntity.getId());
 			vendedorDto.setNombres(vendedorEntity.getNombres());
 			vendedorDto.setPrimerApellido(vendedorEntity.getPrimerApellido());
 			vendedorDto.setSegundoApellido(vendedorEntity.getSegundoApellido());
@@ -54,7 +56,6 @@ public class VendedorServiceImpl implements VendedorService {
 	public VendedorDto consultarPorCodigo(Integer codigoVendedor) {
 		VendedorEntity vendedorEntity = this.vendedorRepository.findBycodigoVendedor(codigoVendedor);
 		VendedorDto vendedorDto = new VendedorDto();
-		vendedorDto.setId(vendedorEntity.getId());
 		vendedorDto.setNombres(vendedorEntity.getNombres());
 		vendedorDto.setPrimerApellido(vendedorEntity.getPrimerApellido());
 		vendedorDto.setSegundoApellido(vendedorEntity.getSegundoApellido());
@@ -64,25 +65,24 @@ public class VendedorServiceImpl implements VendedorService {
 	}
 
 	@Override
-	public VendedorDto actualizarVendedor(VendedorDto vendedorDto, Integer id) {
-		VendedorEntity vendedorEntity = this.vendedorRepository.findById(id).get();
+	public VendedorDto actualizarVendedor(VendedorDto vendedorDto, Integer codigoVendedor) {
+		VendedorEntity vendedorEntity = this.vendedorRepository.findBycodigoVendedor(codigoVendedor);
 		vendedorEntity.setNombres(vendedorDto.getNombres());
 		vendedorEntity.setPrimerApellido(vendedorDto.getPrimerApellido());
 		vendedorEntity.setSegundoApellido(vendedorDto.getSegundoApellido());
 		vendedorEntity.setCodigoVendedor(vendedorDto.getCodigoVendedor());
 		vendedorRepository.save(vendedorEntity);
-		vendedorDto.setId(vendedorEntity.getId());
-		
+
 		return vendedorDto;
 	}
 
 	@Override
-	public String eliminarVendedor(Integer id) {
-		if(this.vendedorRepository.existsById(id)) {
-			this.vendedorRepository.deleteById(id);
-			return "El vendedor se ha eliminado:" +id;
+	public String eliminarVendedor(Integer codigoVendedor) {
+		if (this.vendedorRepository.existsBycodigoVendedor(codigoVendedor)) {
+			this.vendedorRepository.deleteBycodigoVendedor(codigoVendedor);
+			return "El vendedor se ha eliminado:" + codigoVendedor;
 		}
-		return "El vendedor no existe:" +id;
+		return "El vendedor no existe:" + codigoVendedor;
 	}
 
 }
