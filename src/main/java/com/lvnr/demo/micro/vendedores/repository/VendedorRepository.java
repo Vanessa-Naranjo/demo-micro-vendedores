@@ -12,5 +12,5 @@ public interface VendedorRepository extends JpaRepository<VendedorEntity, Intege
 	
 	boolean existsBycodigoVendedor(Integer codigoVendedor);
 	
-	boolean deleteBycodigoVendedor(Integer codigoVendedor);
+	void deleteBycodigoVendedor(Integer codigoVendedor);
 }

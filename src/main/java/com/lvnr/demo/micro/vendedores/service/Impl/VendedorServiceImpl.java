@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.lvnr.demo.micro.vendedores.dto.VendedorDto;
 import com.lvnr.demo.micro.vendedores.entity.VendedorEntity;
@@ -71,12 +72,19 @@ public class VendedorServiceImpl implements VendedorService {
 		vendedorEntity.setPrimerApellido(vendedorDto.getPrimerApellido());
 		vendedorEntity.setSegundoApellido(vendedorDto.getSegundoApellido());
 		vendedorEntity.setCodigoVendedor(vendedorDto.getCodigoVendedor());
+		if (codigoVendedor != vendedorDto.getCodigoVendedor()) {
+			if (this.vendedorRepository.existsBycodigoVendedor(vendedorDto.getCodigoVendedor())) {
+				throw new IllegalArgumentException(
+						"El codigo del vendedor ya existe: " + vendedorDto.getCodigoVendedor());
+			}
+		}
 		vendedorRepository.save(vendedorEntity);
 
 		return vendedorDto;
 	}
 
 	@Override
+	@Transactional
 	public String eliminarVendedor(Integer codigoVendedor) {
 		if (this.vendedorRepository.existsBycodigoVendedor(codigoVendedor)) {
 			this.vendedorRepository.deleteBycodigoVendedor(codigoVendedor);
